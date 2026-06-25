@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento - Lavagem Automotiva</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #25d366;
+        }
+
+        button {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Agende sua Lavagem</h2>
+    <form id="formAgendamento">
+        <div class="form-group">
+            <label for="nome">Nome e Sobrenome *</label>
+            <input type="text" id="nome" required placeholder="Ex: João Silva">
+        </div>
+
+        <div class="form-group">
+            <label for="telefone">Número de Telefone *</label>
+            <input type="tel" id="telefone" required placeholder="Ex: (11) 99999-9999">
+        </div>
+
+        <div class="form-group">
+            <label for="carro">Modelo do Carro *</label>
+            <input type="text" id="carro" required placeholder="Ex: Honda Civic - Preto">
+        </div>
+
+        <div class="form-group">
+            <label for="lavagem">Tipo de Lavagem *</label>
+            <select id="lavagem" required>
+                <option value="" disabled selected>Selecione uma opção...</option>
+                <option value="Meia sola (R$ 80)">Meia sola - R$ 80</option>
+                <option value="Lataria (R$ 40)">Lataria - R$ 40</option>
+                <option value="Motor (R$ 40)">Motor - R$ 40</option>
+                <option value="Embaixo do carro (R$ 40)">Embaixo do carro - R$ 40</option>
+                <option value="Completo (R$ 150)">Completo - R$ 150</option>
+                <option value="Americana (R$ 120)">Americana - R$ 120</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="horario">Horário para Retirada *</label>
+            <input type="time" id="horario" required>
+        </div>
+
+        <button type="submit">
+            Enviar para o WhatsApp
+        </button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('formAgendamento').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // INSIRA SEU NÚMERO DE WHATSAPP AQUI (Apenas números, com DDD e 55 do Brasil)
+        const numeroWhatsApp = "5565993085206"; 
+
+        // Captura os valores do formulário
+        const nome = document.getElementById('nome').value;
+        const telefone = document.getElementById('telefone').value;
+        const carro = document.getElementById('carro').value;
+        const lavagem = document.getElementById('lavagem').value;
+        const horario = document.getElementById('horario').value;
+
+        // Monta o texto da mensagem formatado
+        const mensagem = `Olá! Gostaria de agendar uma lavagem:\n\n` +
+                         `*Nome:* ${nome}\n` +
+                         `*Telefone:* ${telefone}\n` +
+                         `*Modelo do Carro:* ${carro}\n` +
+                         `*Tipo de Lavagem:* ${lavagem}\n` +
+                         `*Horário para Retirada:* ${horario}`;
+
+        // Codifica o texto para o formato de URL
+        const mensagemCodificada = encodeURIComponent(mensagem);
+
+        // Cria o link final da API do WhatsApp
+        const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensagemCodificada}`;
+
+        // Redireciona o cliente para o WhatsApp
+        window.open(linkWhatsApp, '_blank');
+    });
+</script>
+
+</body>
+</html>
